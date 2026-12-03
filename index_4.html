@@ -1,0 +1,462 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="description" content="ACE TOURS 97기 2030 세미투어 · 11일간의 날씨와 오늘의 착장, 준비물 체크리스트">
+<meta name="theme-color" content="#f6f3ee">
+<title>97기 날씨 OOTD</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Do+Hyeon&family=DM+Mono:wght@400;500&family=Noto+Sans+KR:wght@400;500;700;900&display=swap" rel="stylesheet">
+<style>
+  /* Layout idea: an Instagram-style profile + feed. One post per day = outfit illustration + weather sticker; packing list as a "cart" checklist. Single light theme by choice. */
+  :root{
+    color-scheme: light;
+    --paper:#f6f3ee;
+    --card:#ffffff;
+    --ink:#17171c;
+    --muted:#6f6a64;
+    --line:#e6e0d7;
+    --coral:#ff5a3c;
+    --ice:#3d8bfd;
+    --sun:#ffc93c;
+    --display:"Do Hyeon","Noto Sans KR",sans-serif;
+    --body:"Noto Sans KR",-apple-system,"Apple SD Gothic Neo","Malgun Gothic",sans-serif;
+    --mono:"DM Mono",ui-monospace,Menlo,monospace;
+  }
+  *{box-sizing:border-box;margin:0;padding:0;}
+  html,body{background:var(--paper);}
+  body{color:var(--ink);font-family:var(--body);line-height:1.55;-webkit-text-size-adjust:100%;padding-bottom:40px;}
+  .wrap{max-width:560px;margin:0 auto;padding:0 16px;}
+  a{color:inherit;}
+  button{font:inherit;color:inherit;}
+  :focus-visible{outline:2px solid var(--coral);outline-offset:2px;border-radius:6px;}
+
+  /* profile */
+  .topbar{display:flex;justify-content:space-between;align-items:center;padding:14px 0 6px;}
+  .handle{font-family:var(--mono);font-weight:500;font-size:15px;}
+  .tag2030{font-family:var(--mono);font-size:11px;background:var(--ink);color:var(--paper);padding:3px 9px;border-radius:999px;}
+  .profile{display:flex;gap:18px;align-items:center;padding:12px 0 4px;}
+  .avatar{flex:none;width:86px;height:86px;border-radius:50%;padding:3px;background:conic-gradient(var(--sun),var(--coral),var(--ice),var(--sun));}
+  .avatar span{display:grid;place-items:center;width:100%;height:100%;border-radius:50%;background:var(--ink);color:var(--paper);border:3px solid var(--paper);font-family:var(--display);font-size:22px;letter-spacing:1px;}
+  .stats{display:flex;flex:1;justify-content:space-around;text-align:center;}
+  .stats b{display:block;font-family:var(--display);font-size:24px;font-weight:400;line-height:1.1;}
+  .stats small{font-size:12px;color:var(--muted);}
+  .bio{padding:10px 0 4px;}
+  .bio .name{font-weight:700;font-size:14px;}
+  .bio h1{font-family:var(--display);font-weight:400;font-size:30px;line-height:1.2;margin:6px 0 6px;text-wrap:balance;}
+  .bio h1 em{font-style:normal;color:var(--coral);}
+  .bio p{font-size:13.5px;color:var(--muted);}
+  .bio .dates{font-family:var(--mono);font-size:12px;color:var(--ink);margin-top:6px;}
+
+  /* highlights */
+  .highlights{display:flex;gap:14px;overflow-x:auto;padding:14px 2px 10px;scroll-snap-type:x mandatory;scrollbar-width:none;}
+  .highlights::-webkit-scrollbar{display:none;}
+  .hl{flex:none;scroll-snap-align:start;display:flex;flex-direction:column;align-items:center;gap:5px;background:none;border:0;cursor:pointer;}
+  .hl .ring{width:62px;height:62px;border-radius:50%;padding:2.5px;background:var(--ring,var(--line));}
+  .hl .ring span{display:grid;place-items:center;width:100%;height:100%;border-radius:50%;background:var(--card);border:2px solid var(--paper);font-family:var(--display);font-size:19px;font-variant-numeric:tabular-nums;}
+  .hl small{font-size:11px;color:var(--muted);white-space:nowrap;}
+
+  /* temp strip */
+  .panel{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:16px 16px 12px;margin:8px 0 18px;}
+  .panel-h{display:flex;justify-content:space-between;align-items:baseline;gap:8px;margin-bottom:6px;}
+  .panel-h h2{font-family:var(--display);font-weight:400;font-size:21px;}
+  .src{font-family:var(--mono);font-size:10.5px;color:var(--muted);text-align:right;}
+  .chart-box{overflow-x:auto;}
+  #chart{display:block;width:100%;min-width:440px;height:auto;}
+  .chart-note{font-size:12px;color:var(--muted);margin-top:4px;}
+
+  /* feed */
+  .feed{display:flex;flex-direction:column;gap:20px;}
+  .post{background:var(--card);border:1px solid var(--line);border-radius:18px;overflow:hidden;scroll-margin-top:12px;}
+  .post-h{display:flex;align-items:center;gap:10px;padding:11px 14px;}
+  .post-h .mini{width:34px;height:34px;border-radius:50%;background:var(--ink);color:var(--paper);display:grid;place-items:center;font-family:var(--display);font-size:13px;flex:none;}
+  .post-h .who{flex:1;min-width:0;}
+  .post-h .who b{display:block;font-size:13.5px;}
+  .post-h .who small{display:block;font-size:12px;color:var(--muted);}
+  .post-h .day{font-family:var(--mono);font-size:11.5px;color:var(--muted);text-align:right;white-space:nowrap;}
+  .shot{position:relative;aspect-ratio:1/1;background:var(--bgshot);overflow:hidden;}
+  .shot svg.fig{position:absolute;left:50%;bottom:0;transform:translateX(-50%);height:88%;width:auto;}
+  .flakes{position:absolute;inset:0;width:100%;height:100%;}
+  .sticker{position:absolute;top:14px;right:14px;background:#fff;border-radius:16px;padding:9px 12px 8px;box-shadow:0 6px 18px rgba(23,23,28,.14);transform:rotate(4deg);text-align:center;min-width:96px;}
+  .sticker .cond{display:flex;align-items:center;justify-content:center;gap:5px;font-size:12px;font-weight:700;}
+  .sticker .cond svg{width:20px;height:20px;}
+  .sticker .t{font-family:var(--display);font-size:28px;line-height:1.05;font-variant-numeric:tabular-nums;}
+  .sticker .t span{font-size:17px;color:var(--muted);}
+  .sticker .live{font-family:var(--mono);font-size:9.5px;color:var(--muted);margin-top:1px;}
+  .place-tag{position:absolute;left:14px;bottom:14px;background:rgba(23,23,28,.82);color:#fff;font-size:12px;font-weight:700;padding:5px 10px;border-radius:8px;}
+  .gauge{position:absolute;left:14px;top:14px;background:rgba(255,255,255,.9);border-radius:10px;padding:6px 9px;font-size:11px;font-weight:700;}
+  .gauge i{display:inline-block;width:9px;height:9px;border-radius:2px;margin-left:2px;background:var(--line);vertical-align:-1px;}
+  .gauge i.on{background:var(--coral);}
+
+  .acts{display:flex;gap:14px;padding:10px 14px 2px;}
+  .like{display:flex;align-items:center;gap:6px;background:none;border:0;cursor:pointer;font-size:13px;font-weight:700;}
+  .like svg{width:24px;height:24px;transition:transform .15s;}
+  .like[aria-pressed="true"] svg path{fill:var(--coral);stroke:var(--coral);}
+  .like[aria-pressed="true"] svg{transform:scale(1.12);}
+  .post-b{padding:6px 14px 14px;}
+  .ootd{font-size:13.5px;margin-bottom:6px;}
+  .ootd b{font-weight:900;margin-right:4px;}
+  .items{display:flex;flex-wrap:wrap;gap:6px;margin:6px 0 9px;}
+  .items span{font-size:12px;border:1px solid var(--line);border-radius:999px;padding:3px 10px;background:var(--paper);}
+  .cap{font-size:13.5px;}
+  .cap b{margin-right:4px;}
+  .tags{font-size:13px;color:var(--ice);margin-top:4px;}
+  .tip{margin-top:9px;font-size:12.5px;background:#fff6e0;border-radius:10px;padding:8px 10px;color:#5b4a1e;}
+
+  /* cart */
+  .cart-h{display:flex;justify-content:space-between;align-items:center;margin-bottom:4px;}
+  .progress{font-family:var(--mono);font-size:12px;color:var(--muted);}
+  .bar{height:6px;background:var(--paper);border-radius:999px;overflow:hidden;margin:6px 0 12px;}
+  .bar i{display:block;height:100%;width:0;background:var(--coral);transition:width .25s;}
+  .cat{margin:12px 0 4px;font-size:12.5px;font-weight:900;color:var(--muted);letter-spacing:.5px;}
+  .chk{display:flex;gap:10px;align-items:flex-start;padding:8px 0;border-bottom:1px dashed var(--line);font-size:13.5px;cursor:pointer;}
+  .chk:last-child{border-bottom:0;}
+  .chk input{appearance:none;flex:none;width:20px;height:20px;border:2px solid var(--ink);border-radius:6px;margin-top:1px;display:grid;place-items:center;cursor:pointer;background:#fff;}
+  .chk input:checked{background:var(--ink);}
+  .chk input:checked::after{content:"";width:5px;height:10px;border:solid var(--paper);border-width:0 2.5px 2.5px 0;transform:rotate(45deg) translate(-1px,-1px);}
+  .chk input:checked + span{color:var(--muted);text-decoration:line-through;}
+  .chk small{display:block;color:var(--muted);font-size:12px;text-decoration:none;}
+
+  .footer{text-align:center;padding:26px 0 0;font-size:12px;color:var(--muted);line-height:1.9;}
+  .footer b{color:var(--ink);}
+
+  @media (prefers-reduced-motion:reduce){*{transition:none!important;}}
+  @media (max-width:380px){.bio h1{font-size:26px;}.stats b{font-size:21px;}}
+</style>
+</head>
+<body>
+<div class="wrap">
+
+  <header>
+    <div class="topbar">
+      <span class="handle">ace_tours.97</span>
+      <span class="tag2030">2030 SEMI TOUR</span>
+    </div>
+    <div class="profile">
+      <div class="avatar"><span>ACE</span></div>
+      <div class="stats">
+        <div><b>11</b><small>일</small></div>
+        <div><b>7</b><small>스팟</small></div>
+        <div><b>1</b><small>캐리어</small></div>
+      </div>
+    </div>
+    <div class="bio">
+      <div class="name">ACE TOURS · 97기</div>
+      <h1>11일, 7곳, <em>착장 고민</em>은 우리가 대신 해둠</h1>
+      <p>영하권 그랜드캐년부터 반팔 각 LA까지. 매일 날씨랑 뭐 입을지 정리해뒀어요. 캐리어 싸기 전에 스크롤 한 번.</p>
+      <div class="dates">2026.12.11 FRI → 12.21 MON · SF → LA</div>
+    </div>
+  </header>
+
+  <nav class="highlights" id="highlights" aria-label="날짜별 바로가기"></nav>
+
+  <section class="panel" aria-labelledby="chart-title">
+    <div class="panel-h">
+      <h2 id="chart-title">11일 기온 롤러코스터</h2>
+      <div class="src" id="src-label">평년 기준</div>
+    </div>
+    <div class="chart-box"><svg id="chart" viewBox="0 0 520 210" role="img" aria-label="날짜별 최고 최저 기온"></svg></div>
+    <p class="chart-note">막대 위가 최고, 아래가 최저 기온(°C). 출발이 가까워지면 실시간 예보로 자동으로 바뀌어요.</p>
+  </section>
+
+  <main class="feed" id="feed"></main>
+
+  <section class="panel" style="margin-top:22px" aria-labelledby="cart-title">
+    <div class="cart-h">
+      <h2 id="cart-title" style="font-family:var(--display);font-weight:400;font-size:21px;">캐리어 장바구니</h2>
+      <span class="progress" id="progress">0 / 0</span>
+    </div>
+    <div class="bar"><i id="bar"></i></div>
+    <div id="cart"></div>
+  </section>
+
+  <footer class="footer">
+    날씨는 바뀔 수 있어요. 매일 아침 카카오톡 공지에서 그날 착장 한 번 더 체크!<br><br>
+    <b>제이팀장 올림</b><br>
+    ACE TOURS · 97기 2030
+  </footer>
+</div>
+
+<script>
+/* ---------- data ---------- */
+const PLACES = {
+  sf:   {name:"샌프란시스코", lat:37.7749, lon:-122.4194},
+  yos:  {name:"요세미티 밸리", lat:37.7456, lon:-119.5936},
+  lv:   {name:"라스베가스", lat:36.1699, lon:-115.1398},
+  gc:   {name:"그랜드캐년", lat:36.0544, lon:-112.1401},
+  pg:   {name:"페이지", lat:36.9147, lon:-111.4558},
+  la:   {name:"로스앤젤레스", lat:34.0522, lon:-118.2437}
+};
+// 12월 평년 기온(°C, 대략치) — 실시간 예보가 없을 때 사용
+const AVG = { sf:[14,7], yos:[9,-3], lv:[14,3], pg:[8,-4], gc:[5,-8], la:[19,8] };
+
+const DAYS = [
+  {d:"2026-12-11", n:"1", wd:"금", p:"sf", spot:"금문교 · 소살리토", lv:2,
+   items:["후드 집업","바람막이","청바지","스니커즈"],
+   cap:"도착하자마자 금문교 직행. 바닷바람이 생각보다 셉니다. 사진은 예쁘게, 바람막이는 필수로.",
+   tags:"#금문교첫컷 #소살리토카페 #시차는커피로"},
+  {d:"2026-12-12", n:"2", wd:"토", p:"sf", spot:"샌프란시스코 자유일정", lv:2,
+   items:["맨투맨","가벼운 자켓","편한 운동화","크로스백"],
+   cap:"언덕의 도시라 편한 신발이 곧 패션. 옵션 시내투어 아니면 호텔 꿀잠도 정답.",
+   tags:"#언덕은다리로 #케이블카 #자유일정"},
+  {d:"2026-12-13", n:"3", wd:"일", p:"yos", spot:"요세미티 국립공원", lv:4,
+   items:["히트텍","플리스","패딩","비니","장갑","방수 운동화"],
+   cap:"아침 영하, 낮엔 햇살. 입었다 벗었다 쉬운 겹겹이가 정답. 터널뷰에서 입김까지 컨셉.",
+   tags:"#터널뷰인생샷 #엘캐피탄 #입김도컨셉",
+   tip:"트레일이 얼어 미끄러울 수 있어요. 밑창 있는 신발 필수."},
+  {d:"2026-12-14", n:"4", wd:"월", p:"lv", spot:"세븐매직마운틴 · 스트립", lv:3,
+   items:["니트","숏패딩 or 코트","머플러","선글라스"],
+   cap:"사막인데 12월은 쌀쌀. 낮엔 선글라스, 밤 스트립은 코트 각.",
+   tags:"#웰컴사인점프샷 #세븐매직마운틴 #스트립야경"},
+  {d:"2026-12-15", n:"5", wd:"화", p:"pg", spot:"자이언 · 홀슈밴드 · 앤텔롭", lv:3,
+   items:["니트","패딩","머플러","선글라스","편한 운동화"],
+   cap:"자이언 협곡 드라이브로 시작해서 홀슈밴드 절벽, 앤텔롭 빛줄기까지. 아침저녁은 쌀쌀하고 낮엔 햇살 쨍.",
+   tags:"#자이언터널 #홀슈밴드 #앤텔롭빛줄기",
+   tip:"앤텔롭캐년은 가방 반입 제한이 있어요. 휴대폰만 들고 가볍게."},
+  {d:"2026-12-16", n:"6", wd:"수", p:"gc", spot:"그랜드캐년 → 라스베가스", lv:5,
+   items:["롱패딩","히트텍 상하","비니","넥워머","장갑","미끄럼방지 신발","핫팩"],
+   cap:"이번 여행 최저기온. 해발 2,100m 림 위 아침은 영하권. 오늘만큼은 멋보다 따뜻함, 대신 뷰가 다 해줌.",
+   tags:"#그랜드캐년스케일 #림위는영하 #패딩이주인공",
+   tip:"전망대 주변은 얼어 있을 수 있어요. 미끄럼 방지 신발에 핫팩은 주머니에 두 개."},
+  {d:"2026-12-17", n:"7", wd:"목", p:"la", spot:"바스토우 · 그리피스 · 헐리웃", lv:1,
+   items:["셔츠 or 맨투맨","가벼운 자켓","선글라스"],
+   cap:"드디어 따뜻한 해. 패딩은 캐리어로 퇴근. 아울렛 쇼핑하고 그리피스에서 LA 노을.",
+   tags:"#헐리웃사인 #그리피스노을 #패딩퇴근"},
+  {d:"2026-12-18", n:"8", wd:"금", p:"la", spot:"LA 자유일정", lv:2,
+   items:["가벼운 자켓","청바지","스니커즈"],
+   cap:"낮엔 가볍게, 해 지면 자켓 하나. 산타모니카 걷기 딱 좋은 날씨.",
+   tags:"#산타모니카 #LA카페투어 #자유일정"},
+  {d:"2026-12-19", n:"9", wd:"토", p:"la", spot:"LA 자유일정", lv:2, short:true},
+  {d:"2026-12-20", n:"10", wd:"일", p:"la", spot:"LA 자유일정", lv:2, short:true},
+  {d:"2026-12-21", n:"11", wd:"월", p:"la", spot:"LA · 일정 종료", lv:2, short:true}
+];
+
+const CART = [
+  ["옷", [["히트텍 상하의 2벌","요세미티·캐년 구간 필수"],["플리스 or 두꺼운 니트",""],["패딩 (롱패딩이면 최고)","그랜드캐년 아침 영하권 대비"],["바람막이","SF 바닷바람"],["LA용 가벼운 옷","셔츠, 맨투맨, 반팔 하나"],["잠옷 · 속옷 · 양말 넉넉히",""]]],
+  ["소품", [["비니",""],["터치되는 장갑","장갑 끼고 사진 찍기"],["넥워머 or 머플러",""],["선글라스","사막·눈밭 반사광"],["핫팩",""],["립밤 · 핸드크림 · 인공눈물","서부는 정말 건조해요"]]],
+  ["신발", [["밑창 좋은 방수 운동화","눈길·얼음 트레일"],["호텔용 슬리퍼",""]]],
+  ["전자기기", [["보조배터리","추우면 배터리가 빨리 닳아요"],["미국용 플러그 어댑터","미국은 110V, 11자형"],["멀티 충전 케이블",""],["셀카봉 or 미니 삼각대","단체샷 각"]]],
+  ["서류 · 기타", [["여권 · ESTA 승인",""],["해외결제 카드",""],["여행자보험",""],["개인 상비약",""]]]
+];
+
+/* ---------- helpers ---------- */
+const $ = s => document.querySelector(s);
+const LV_LABEL = ["","가벼움","살짝 쌀쌀","쌀쌀","추움","완전 추움"];
+const store = {
+  get(k){ try{ return JSON.parse(localStorage.getItem(k)); }catch(e){ return null; } },
+  set(k,v){ try{ localStorage.setItem(k, JSON.stringify(v)); }catch(e){} }
+};
+function md(d){ const [,m,dd]=d.split("-"); return `${+m}/${+dd}`; }
+function condOf(code){
+  if(code==null) return {k:"sun", t:"맑음 위주"};
+  if(code<=1) return {k:"sun", t:"맑음"};
+  if(code<=3) return {k:"cloud", t:"구름"};
+  if(code<=48) return {k:"cloud", t:"흐림 · 안개"};
+  if(code<=67 || (code>=80&&code<=82)) return {k:"rain", t:"비"};
+  if(code<=77 || code===85 || code===86) return {k:"snow", t:"눈"};
+  return {k:"rain", t:"뇌우"};
+}
+function icon(k){
+  const s = {
+    sun:`<circle cx="12" cy="12" r="5" fill="#ffc93c"/><g stroke="#ffb000" stroke-width="2" stroke-linecap="round"><path d="M12 2v2M12 20v2M2 12h2M20 12h2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></g>`,
+    cloud:`<path d="M7 18h10a4 4 0 0 0 0-8 5.5 5.5 0 0 0-10.6 1.5A3.3 3.3 0 0 0 7 18z" fill="#c9d3e3"/>`,
+    rain:`<path d="M7 14h10a4 4 0 0 0 0-8 5.5 5.5 0 0 0-10.6 1.5A3.3 3.3 0 0 0 7 14z" fill="#a9b8d0"/><path d="M8 17l-1 3M12 17l-1 3M16 17l-1 3" stroke="#3d8bfd" stroke-width="2" stroke-linecap="round"/>`,
+    snow:`<path d="M7 13h10a4 4 0 0 0 0-8 5.5 5.5 0 0 0-10.6 1.5A3.3 3.3 0 0 0 7 13z" fill="#c9d3e3"/><g fill="#3d8bfd"><circle cx="8" cy="17" r="1.4"/><circle cx="12" cy="19" r="1.4"/><circle cx="16" cy="17" r="1.4"/><circle cx="10" cy="21.5" r="1.1"/><circle cx="14" cy="21.5" r="1.1"/></g>`
+  };
+  return `<svg viewBox="0 0 24 24" aria-hidden="true">${s[k]}</svg>`;
+}
+function shotBg(hi){
+  if(hi<=3) return "linear-gradient(170deg,#cfe4ff,#eef5ff)";
+  if(hi<=8) return "linear-gradient(170deg,#d9ecf7,#f2f7f4)";
+  if(hi<=15) return "linear-gradient(170deg,#f4ead8,#fbf6ee)";
+  return "linear-gradient(170deg,#ffe0cc,#fff3e6)";
+}
+function ringColor(hi){
+  if(hi<=3) return "var(--ice)";
+  if(hi<=10) return "linear-gradient(135deg,var(--ice),var(--sun))";
+  return "linear-gradient(135deg,var(--sun),var(--coral))";
+}
+
+/* outfit figure by warmth level 1-5 */
+function figure(lv){
+  const C = ["", "#ffd54a","#8fb8ff","#c98b5b","#ff5a3c","#1f2a44"][lv];
+  const bottom = [0,150,152,176,162,192][lv];
+  const pants = lv>=4 ? "#2b2b33" : "#4a6fa5";
+  const skin = "#f2c9a0", hair="#2a211c";
+  const hand = lv>=4 ? "#17171c" : skin;
+  let s = `<svg class="fig" viewBox="0 0 200 230" aria-hidden="true">`;
+  s += `<ellipse cx="100" cy="224" rx="56" ry="6" fill="rgba(23,23,28,.12)"/>`;
+  // legs
+  s += `<rect x="78" y="140" width="19" height="72" rx="8" fill="${pants}"/><rect x="103" y="140" width="19" height="72" rx="8" fill="${pants}"/>`;
+  // shoes / boots
+  if(lv>=5){ s += `<rect x="73" y="196" width="27" height="24" rx="8" fill="#5b3a26"/><rect x="100" y="196" width="27" height="24" rx="8" fill="#5b3a26"/>`; }
+  else { s += `<ellipse cx="86" cy="215" rx="15" ry="7" fill="#fff" stroke="#17171c" stroke-width="2"/><ellipse cx="114" cy="215" rx="15" ry="7" fill="#fff" stroke="#17171c" stroke-width="2"/>`; }
+  // arms
+  s += `<rect x="44" y="100" width="20" height="56" rx="10" fill="${C}"/><rect x="136" y="100" width="20" height="56" rx="10" fill="${C}"/>`;
+  s += `<circle cx="54" cy="160" r="8" fill="${hand}"/><circle cx="146" cy="160" r="8" fill="${hand}"/>`;
+  // torso
+  s += `<rect x="58" y="92" width="84" height="${bottom-92}" rx="22" fill="${C}"/>`;
+  if(lv===2||lv===3){ s += `<rect x="92" y="96" width="16" height="${bottom-100}" rx="4" fill="#ffffff" opacity=".92"/><path d="M100 96 V${bottom-6}" stroke="rgba(23,23,28,.25)" stroke-width="1.5"/>`; }
+  if(lv>=4){ for(let y=112;y<bottom-6;y+=15){ s += `<path d="M60 ${y} H140" stroke="rgba(255,255,255,.35)" stroke-width="2"/>`; } s += `<path d="M100 96 V${bottom-4}" stroke="rgba(0,0,0,.25)" stroke-width="2"/>`; }
+  if(lv===1){ s += `<text x="100" y="128" text-anchor="middle" font-family="Do Hyeon, sans-serif" font-size="16" fill="#17171c">LA</text>`; }
+  // scarf / neckwarmer
+  if(lv>=3){ const sc = lv===5?"#ffc93c":(lv===4?"#17171c":"#ff5a3c"); s += `<rect x="70" y="86" width="60" height="15" rx="7" fill="${sc}"/>`; if(lv===3) s += `<rect x="112" y="96" width="12" height="34" rx="5" fill="${sc}"/>`; }
+  // head
+  s += `<circle cx="100" cy="58" r="30" fill="${skin}"/>`;
+  if(lv<4){ s += `<path d="M70 56 Q72 26 100 26 Q128 26 130 56 Q122 40 100 40 Q80 40 70 56z" fill="${hair}"/>`; }
+  s += `<circle cx="89" cy="62" r="3" fill="#17171c"/><circle cx="111" cy="62" r="3" fill="#17171c"/><path d="M92 73 Q100 80 108 73" stroke="#17171c" stroke-width="2.5" fill="none" stroke-linecap="round"/>`;
+  s += `<circle cx="82" cy="71" r="4" fill="#ff8a7a" opacity=".55"/><circle cx="118" cy="71" r="4" fill="#ff8a7a" opacity=".55"/>`;
+  if(lv===1){ s += `<rect x="78" y="54" width="18" height="11" rx="4" fill="#17171c"/><rect x="104" y="54" width="18" height="11" rx="4" fill="#17171c"/><path d="M96 58h8" stroke="#17171c" stroke-width="2"/>`; }
+  // beanie
+  if(lv>=4){ const bc = lv===5?"#ff5a3c":"#ffc93c"; s += `<path d="M68 52 Q68 18 100 18 Q132 18 132 52z" fill="${bc}"/><rect x="66" y="46" width="68" height="11" rx="5" fill="${bc}" stroke="rgba(0,0,0,.12)"/><circle cx="100" cy="15" r="8" fill="#fff"/>`; }
+  s += `</svg>`;
+  return s;
+}
+function flakes(){
+  let s = `<svg class="flakes" viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true">`;
+  for(let i=0;i<26;i++){ const x=(i*37)%100, y=(i*53)%92, r=((i*7)%3)*.35+.6; s+=`<circle cx="${x}" cy="${y}" r="${r}" fill="#fff" opacity=".85"/>`; }
+  return s+`</svg>`;
+}
+
+/* ---------- weather ---------- */
+const WX = {}; // date -> {hi,lo,code,live}
+DAYS.forEach(x => { const a = AVG[x.p]; WX[x.d] = {hi:a[0], lo:a[1], code:null, live:false}; });
+
+async function loadLive(){
+  const keys = [...new Set(DAYS.map(x=>x.p))];
+  let got = 0;
+  await Promise.all(keys.map(async k => {
+    const P = PLACES[k];
+    const url = `https://api.open-meteo.com/v1/forecast?latitude=${P.lat}&longitude=${P.lon}&daily=temperature_2m_max,temperature_2m_min,weather_code&timezone=auto&forecast_days=16`;
+    try{
+      const ctl = new AbortController(); const t = setTimeout(()=>ctl.abort(), 6000);
+      const r = await fetch(url, {signal:ctl.signal}); clearTimeout(t);
+      if(!r.ok) return;
+      const j = await r.json();
+      const dd = j.daily; if(!dd) return;
+      DAYS.filter(x=>x.p===k).forEach(x => {
+        const i = dd.time.indexOf(x.d);
+        if(i>=0 && dd.temperature_2m_max[i]!=null){
+          WX[x.d] = {hi:Math.round(dd.temperature_2m_max[i]), lo:Math.round(dd.temperature_2m_min[i]), code:dd.weather_code[i], live:true};
+          got++;
+        }
+      });
+    }catch(e){ /* offline or blocked: keep averages */ }
+  }));
+  if(got){
+    const now = new Date();
+    $("#src-label").textContent = `실시간 예보 ${got}일 · 나머지 평년 · ${now.getMonth()+1}/${now.getDate()} ${String(now.getHours()).padStart(2,"0")}:${String(now.getMinutes()).padStart(2,"0")} 업데이트`;
+    renderAll();
+  }
+}
+
+/* ---------- render ---------- */
+function renderHighlights(){
+  $("#highlights").innerHTML = DAYS.map(x => {
+    const w = WX[x.d];
+    return `<button class="hl" type="button" data-go="day-${x.n}" style="--ring:${ringColor(w.hi)}"><span class="ring"><span>${w.lo}°</span></span><small>D${x.n} ${PLACES[x.p].name.replace(" 밸리","")}</small></button>`;
+  }).join("");
+  document.querySelectorAll(".hl").forEach(b => b.addEventListener("click", () => {
+    const el = document.getElementById(b.dataset.go); if(el) el.scrollIntoView({behavior: matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto":"smooth", block:"start"});
+  }));
+}
+
+function renderChart(){
+  const W=520,H=210, L=34,R=10,T=26,B=40;
+  const vals = DAYS.flatMap(x=>[WX[x.d].hi,WX[x.d].lo]);
+  const mn = Math.min(-12, Math.floor(Math.min(...vals)/5)*5), mx = Math.max(20, Math.ceil(Math.max(...vals)/5)*5);
+  const y = v => T + (mx-v)/(mx-mn)*(H-T-B);
+  const step = (W-L-R)/DAYS.length;
+  let s = "";
+  for(let v=mn; v<=mx; v+=10){ s += `<line x1="${L}" x2="${W-R}" y1="${y(v)}" y2="${y(v)}" stroke="${v===0?'#bdb4a8':'#eee8df'}" stroke-width="${v===0?1.2:1}"/><text x="${L-6}" y="${y(v)+4}" text-anchor="end" font-family="DM Mono, monospace" font-size="10" fill="#6f6a64">${v}°</text>`; }
+  DAYS.forEach((x,i) => {
+    const w = WX[x.d], cx = L + step*i + step/2;
+    const col = w.hi<=3 ? "#3d8bfd" : (w.hi<=12 ? "#8aa9d6" : (w.hi<=16 ? "#ffb347" : "#ff5a3c"));
+    s += `<rect x="${cx-7}" y="${y(w.hi)}" width="14" height="${Math.max(4,y(w.lo)-y(w.hi))}" rx="7" fill="${col}" opacity="${w.live?1:.75}"/>`;
+    s += `<text x="${cx}" y="${y(w.hi)-6}" text-anchor="middle" font-family="DM Mono, monospace" font-size="10" fill="#17171c">${w.hi}</text>`;
+    s += `<text x="${cx}" y="${y(w.lo)+13}" text-anchor="middle" font-family="DM Mono, monospace" font-size="10" fill="#6f6a64">${w.lo}</text>`;
+    s += `<text x="${cx}" y="${H-22}" text-anchor="middle" font-family="DM Mono, monospace" font-size="10" fill="#17171c">${md(x.d)}</text>`;
+    s += `<text x="${cx}" y="${H-8}" text-anchor="middle" font-family="Noto Sans KR, sans-serif" font-size="9.5" fill="#6f6a64">${["SF","SF","요세미티","베가스","페이지","그캐","LA","LA","LA","LA","LA"][i]}</text>`;
+  });
+  $("#chart").innerHTML = s;
+}
+
+function renderFeed(){
+  const likes = store.get("ace97-likes") || {};
+  $("#feed").innerHTML = DAYS.filter(x=>!x.short).map(x => {
+    const w = WX[x.d], c = condOf(w.code);
+    const lv = x.lv;
+    const gauge = [1,2,3,4,5].map(i=>`<i class="${i<=lv?'on':''}"></i>`).join("");
+    const extra = x.n==="8" ? `<div class="tip">D9~D11(12/19~21)도 LA 자유일정이에요. 같은 착장으로 OK, 귀국 비행기 안은 춥다는 것만 기억!</div>` : (x.tip ? `<div class="tip">${x.tip}</div>` : "");
+    const liked = !!likes[x.n];
+    return `<article class="post" id="day-${x.n}">
+      <div class="post-h">
+        <div class="mini">D${x.n}</div>
+        <div class="who"><b>ace_tours.97</b><small>${x.spot}</small></div>
+        <div class="day">${md(x.d)} ${x.wd}${x.n==="8"?" ~ 12/21":""}</div>
+      </div>
+      <div class="shot" style="--bgshot:${shotBg(w.hi)}">
+        ${lv>=4 ? flakes() : ""}
+        ${figure(lv)}
+        <div class="gauge">보온 ${gauge}</div>
+        <div class="sticker">
+          <div class="cond">${icon(c.k)}${c.t}</div>
+          <div class="t">${w.hi}°<span> / ${w.lo}°</span></div>
+          <div class="live">${w.live?"LIVE 예보":"12월 평년"}</div>
+        </div>
+        <div class="place-tag">${PLACES[x.p].name}</div>
+      </div>
+      <div class="acts">
+        <button class="like" type="button" data-like="${x.n}" aria-pressed="${liked}" aria-label="좋아요">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 20s-7-4.4-7-10a4 4 0 0 1 7-2.6A4 4 0 0 1 19 10c0 5.6-7 10-7 10z" fill="none" stroke="#17171c" stroke-width="2" stroke-linejoin="round"/></svg>
+          ${LV_LABEL[lv]}
+        </button>
+      </div>
+      <div class="post-b">
+        <div class="ootd"><b>오늘의 착장</b></div>
+        <div class="items">${x.items.map(i=>`<span>${i}</span>`).join("")}</div>
+        <p class="cap"><b>ace_tours.97</b>${x.cap}</p>
+        <p class="tags">${x.tags}</p>
+        ${extra}
+      </div>
+    </article>`;
+  }).join("");
+  document.querySelectorAll(".like").forEach(b => b.addEventListener("click", () => {
+    const on = b.getAttribute("aria-pressed")!=="true";
+    b.setAttribute("aria-pressed", on);
+    const l = store.get("ace97-likes") || {}; l[b.dataset.like]=on; store.set("ace97-likes", l);
+  }));
+}
+
+function renderCart(){
+  const saved = store.get("ace97-cart") || {};
+  let idx = 0, html = "";
+  CART.forEach(([cat, list]) => {
+    html += `<div class="cat">${cat}</div>`;
+    list.forEach(([t, sub]) => {
+      const id = "c"+(idx++);
+      html += `<label class="chk" for="${id}"><input type="checkbox" id="${id}" ${saved[id]?"checked":""}><span>${t}${sub?`<small>${sub}</small>`:""}</span></label>`;
+    });
+  });
+  $("#cart").innerHTML = html;
+  const update = () => {
+    const boxes = [...document.querySelectorAll("#cart input")];
+    const done = boxes.filter(b=>b.checked).length;
+    $("#progress").textContent = `${done} / ${boxes.length} 담음`;
+    $("#bar").style.width = (done/boxes.length*100)+"%";
+    const s = {}; boxes.forEach(b=>{ if(b.checked) s[b.id]=true; }); store.set("ace97-cart", s);
+  };
+  $("#cart").addEventListener("change", update);
+  update();
+}
+
+function renderAll(){ renderHighlights(); renderChart(); renderFeed(); }
+renderAll();
+renderCart();
+loadLive();
+setInterval(loadLive, 30*60*1000);
+</script>
+</body>
+</html>
